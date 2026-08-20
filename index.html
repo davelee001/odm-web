@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ODM — original stories, culture, photography and film." />
+  <title>ODM — Stories in every frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ODM home">OD<span>M</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#stories">Stories</a><a href="#categories">Categories</a><a href="#about">About</a>
+    </nav>
+    <button class="manage-button" id="openManager">+ Add content</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ODM / Journal 01</p>
+        <h1>People,<br><em>as they are.</em></h1>
+        <p class="intro">Photographs, short films and conversations from the people making life interesting around us.</p>
+        <a class="primary-button" href="#stories">Read the latest <span>↓</span></a>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/images/hero-juba.png" alt="Young South Sudanese woman photographed on a sunlit street in Juba" />
+        <div class="issue-label"><span>Cover story</span><strong>Sunday<br>Best</strong><small>Photographs by A. Lado</small></div>
+      </div>
+      <p class="vertical-note">JUBA / AUGUST 2026</p>
+    </section>
+
+    <section class="ticker" aria-label="Content categories">
+      <div>PHOTOGRAPHS <span>—</span> SHORT FILMS <span>—</span> CONVERSATIONS <span>—</span> MUSIC & CULTURE <span>—</span> PHOTOGRAPHS <span>—</span></div>
+    </section>
+
+    <section class="stories" id="stories">
+      <div class="section-heading">
+        <div><p class="eyebrow">Recently published</p><h2>Stories & notes</h2></div>
+        <div class="filters" id="filters" aria-label="Filter stories"></div>
+      </div>
+      <div class="story-grid" id="storyGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No stories in this category yet.</p>
+    </section>
+
+    <section class="manifesto" id="about">
+      <p class="eyebrow">A note from the editors</p>
+      <p>Not everything important makes the news. We keep a record of the <em>ordinary, strange and beautiful</em> things happening close to home.</p>
+    </section>
+
+    <section class="category-block" id="categories">
+      <p class="eyebrow">The archive</p>
+      <div><span>01</span><a href="#stories" data-category-link="Photoshoot">Photography</a></div>
+      <div><span>02</span><a href="#stories" data-category-link="Video">Film & video</a></div>
+      <div><span>03</span><a href="#stories" data-category-link="Interview">People talking</a></div>
+      <div><span>04</span><a href="#stories" data-category-link="Entertainment">Music & nights</a></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#">OD<span>M</span></a><p>Made by a small team in Juba.</p><small>© 2026 ODM Media</small></footer>
+
+  <dialog id="contentManager">
+    <form id="contentForm">
+      <div class="dialog-heading"><div><p class="eyebrow">Content studio</p><h2>Add a new story</h2></div><button type="button" class="close-button" id="closeManager" aria-label="Close">×</button></div>
+      <label>Story title<input name="title" required placeholder="e.g. After the rain" maxlength="80"></label>
+      <div class="form-row">
+        <label>Category<select name="category" required><option>Photoshoot</option><option>Video</option><option>Interview</option><option>Entertainment</option></select></label>
+        <label>Creator / author<input name="author" required placeholder="Creator name" maxlength="40"></label>
+      </div>
+      <label>Image URL<input name="image" type="url" required placeholder="https://example.com/photo.jpg"></label>
+      <label>Video URL <small>(optional)</small><input name="video" type="url" placeholder="YouTube or Vimeo link"></label>
+      <label>Short description<textarea name="description" required placeholder="Tell readers what this story is about…" maxlength="180"></textarea></label>
+      <button class="submit-button" type="submit">Publish story</button>
+      <p class="storage-note">Prototype note: new stories are saved on this device only.</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
